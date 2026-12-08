@@ -1,26 +1,26 @@
 pipeline {
   agent any
-
-  environment {
-    IMAGE_NAME = 'emc-nodejs-app:latest'
-  }
-
   stages {
     stage('Checkout Code') {
       steps {
-        git branch: 'main', url: 'https://github.com/Venkiemc/emc-nodejs-app.git'
+        git(branch: 'feature/made-some-pipeline-change', url: 'https://github.com/meganathanyuvaraj037-png/emc-nodejs-app.git', credentialsId: 'github-token')
       }
     }
+
     stage('Build Docker Image') {
       steps {
-        bat "docker build -t %IMAGE_NAME% ."
+        bat 'docker build -t %IMAGE_NAME% .'
       }
     }
 
     stage('Show Docker Images') {
       steps {
-        bat "docker images"
+        bat 'docker images'
       }
     }
+
+  }
+  environment {
+    IMAGE_NAME = 'emc-nodejs-app:latest'
   }
 }
